@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Abel's Quest</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Google Fonts untuk Pixel Game -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- ================= ENVIRONMENT (Minecraft Vibe) ================= -->
+    <div class="game-world">
+      <div class="clouds">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+      </div>
+      <div class="pixel-bird"></div>
+      <div class="scenery">
+        <div class="pixel-tree tree-1"></div>
+        <div class="pixel-tree tree-2"></div>
+      </div>
+      <div class="ground-layer">
+        <div class="grass-top"></div>
+        <div class="dirt-bottom"></div>
+      </div>
+    </div>
+
+    <!-- ================= GLOBAL HUD ================= -->
+    <div class="hud-container">
+      <!-- Kotak Musik HUD dengan Background Foto Spotify -->
+      <div class="pixel-panel music-widget" id="music-toggle">
+        <div class="music-icon">
+          <span class="m-bar"></span><span class="m-bar"></span
+          ><span class="m-bar"></span>
+        </div>
+        <div class="music-info">
+          <div class="m-title">The art of chasing you</div>
+          <div class="m-artist">Magnolia celebration</div>
+        </div>
+      </div>
+      <div class="player-hp">
+        <span>HP</span>
+        <div class="hp-bar"><div class="hp-fill"></div></div>
+      </div>
+    </div>
+
+    <!-- Background Music Element -->
+    <audio id="bgm" loop src="asset/music.mp3"></audio>
+
+    <div id="game-container">
+      <!-- ================= PAGE 1 : START SCREEN ================= -->
+      <section id="page1" class="game-screen active">
+        <div class="center-content">
+          <h1 class="pixel-title blinking">
+            A SHORT GAME<br />MADE JUST FOR YOU
+          </h1>
+
+          <!-- Interactive Chest -->
+          <div class="chest-container" id="treasure-chest">
+            <img
+              class="treasure-item"
+              id="photo-1"
+              src="asset/1.png"
+              alt="Treasure Photo"
+            />
+            <div class="chest">
+              <div class="chest-lid"></div>
+              <div class="chest-base">
+                <div class="chest-lock"></div>
+              </div>
+            </div>
+            <div class="chest-hint blinking">TAP TO OPEN</div>
+          </div>
+
+          <!-- REAL PIXEL-SPOTIFY PLAYER (Pixeltify) -->
+          <div class="pixel-panel pixel-spotify mt-3">
+            <div class="s-header">
+              <span style="color: #1db954">▶</span> Background MSC
+            </div>
+            <div class="s-content">
+              <img src="asset/2.jpg" alt="Album Cover" class="s-cover" />
+              <div class="s-details">
+                <div class="s-title">Our Love Song</div>
+                <div class="s-artist">
+                  I wanna spent eternity listening and living every love song
+                  with you
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="s-timeline">
+                  <span id="s-time-current">0:00</span>
+                  <div class="s-progress-bar">
+                    <div class="s-progress-fill" id="s-progress"></div>
+                  </div>
+                  <span id="s-time-total">0:00</span>
+                </div>
+
+                <!-- Player Controls -->
+                <div class="s-controls">
+                  <button class="s-ctrl">⏮</button>
+                  <button class="s-ctrl s-play" id="s-play-toggle">▶</button>
+                  <button class="s-ctrl">⏭</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button
+            class="pixel-btn primary-btn mt-3"
+            onclick="navigate('page2')"
+          >
+            START ➔
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 2 : QUEST MAP (RPG Level) ================= -->
+      <section id="page2" class="game-screen">
+        <div class="center-content">
+          <!-- Navigasi Back -->
+          <div class="nav-controls">
+            <button class="pixel-btn back-btn" onclick="navigate('page1')">
+              < BACK
+            </button>
+          </div>
+
+          <h2 class="pixel-title">STORY LOG</h2>
+          <p class="pixel-text text-center mt-1 bg-highlight">
+            Navigate the path to unlock our memories.
+          </p>
+
+          <div class="quest-map mt-3">
+            <!-- Path connecting nodes -->
+            <svg
+              class="map-path"
+              viewBox="0 0 100 200"
+              preserveAspectRatio="none"
+            >
+              <path
+                id="path-1-2"
+                d="M 20,180 L 80,100"
+                class="path-line locked"
+              />
+              <path
+                id="path-2-3"
+                d="M 80,100 L 20,20"
+                class="path-line locked"
+              />
+            </svg>
+
+            <!-- Nodes -->
+            <div
+              class="map-node unlocked"
+              id="node-1"
+              style="bottom: 10%; left: 10%"
+              onclick="openMemory(1)"
+            >
+              <div class="node-icon">1</div>
+            </div>
+
+            <div
+              class="map-node locked"
+              id="node-2"
+              style="top: 40%; right: 10%"
+              onclick="openMemory(2)"
+            >
+              <div class="node-icon">🔒</div>
+            </div>
+
+            <div
+              class="map-node locked"
+              id="node-3"
+              style="top: 0%; left: 10%"
+              onclick="openMemory(3)"
+            >
+              <div class="node-icon">🔒</div>
+            </div>
+          </div>
+
+          <!-- Next Page Button -->
+          <button
+            class="pixel-btn primary-btn blinking mt-3"
+            id="btn-continue-journey"
+            onclick="navigate('page3')"
+            style="display: none; z-index: 10"
+          >
+            CONTINUE JOURNEY ➔
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 3 : FINAL MISSION ================= -->
+      <section id="page3" class="game-screen">
+        <div class="center-content">
+          <!-- Navigasi Back -->
+          <div class="nav-controls">
+            <button class="pixel-btn back-btn" onclick="navigate('page2')">
+              < BACK
+            </button>
+          </div>
+
+          <h2 class="pixel-title warning-text bg-highlight">FINAL MISSION</h2>
+
+          <div class="boss-stage mt-2">
+            <!-- Hero Image -->
+            <img class="hero-img" src="asset/6.png" alt="Abel" />
+
+            <!-- RPG Dialogue Box -->
+            <div class="pixel-panel dialog-box" id="dialog-box">
+              <div class="speaker-name">Message</div>
+              <div class="dialog-text" id="dialog-text">TAP TO READ...</div>
+              <div class="dialog-indicator blinking">▼</div>
+            </div>
+
+            <!-- Final Choice (Hidden initially) -->
+            <div class="choice-container" id="choice-box">
+              <div class="pixel-panel text-center">
+                <h3 class="pixel-title" style="font-size: 1.2rem">
+                  FINAL CHOICE
+                </h3>
+                <p class="pixel-text mt-1">
+                  Let's start a new chapter together.
+                </p>
+              </div>
+              <div class="action-buttons mt-2">
+                <button class="pixel-btn primary-btn" id="btn-yes">
+                  > Of coursee aku mauu
+                </button>
+                <button class="pixel-btn error-btn" id="btn-no">
+                  > Think Again
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MEMORY MODAL (For Page 2) ================= -->
+      <div id="memory-modal" class="modal-overlay">
+        <div class="pixel-panel memory-panel text-center">
+          <div class="ach-title" id="mem-title">LEVEL UNLOCKED</div>
+          <div class="mem-photo-frame mt-1">
+            <img id="mem-img" src="" alt="Memory" />
+          </div>
+          <p class="pixel-text mt-2" id="mem-desc">...</p>
+          <button class="pixel-btn primary-btn mt-2" onclick="closeMemory()">
+            CLAIM ➔
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= SUCCESS SCREEN MODAL ================= -->
+      <div id="success-overlay" class="modal-overlay">
+        <div class="pixel-panel success-panel text-center">
+          <h2
+            class="pixel-title"
+            style="color: #ffd700; text-shadow: 2px 2px 0px #000"
+          >
+            🎉 ACHIEVEMENT UNLOCKED!
+          </h2>
+          <p class="pixel-text mt-2" style="font-size: 1.2rem">
+            Thank u for saying Yes abel. I don't even know how to explain how
+            happy i am right now.
+          </p>
+          <div
+            class="pixel-text mt-1"
+            style="font-size: 1.1rem; color: #444; line-height: 1.6"
+          >
+            Sekarang kita jalanin semuanya bareng' kamu ada aku, aku ada kamu ya
+            abell? Nanti kita bisa sering bercanda, saling ganggu, saling
+            nyemangatin, saling ngertiin kalau lagi capek, dan tetap milih satu
+            sama lain walaupun nanti ga selalu mudah.
+            <br /><br />Semoga hubungan ini bukan cuma tentang hari ini, tapi
+            tentang semua hari setelahnya.
+          </div>
+          <h3
+            class="mt-2 pixel-title"
+            style="color: #e63946; font-size: 1.1rem"
+          >
+            Thank u for choosing me Abel. 🤍
+          </h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- Script Engine -->
+    <script src="script.js"></script>
+  </body>
+</html>
