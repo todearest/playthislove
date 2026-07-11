@@ -55,6 +55,7 @@
     <!-- Background Music Element -->
     <audio id="bgm" loop src="asset/music.mp3"></audio>
 
+    <!-- ================= KONTEN GAME UTAMA ================= -->
     <div id="game-container">
       <!-- ================= PAGE 1 : START SCREEN ================= -->
       <section id="page1" class="game-screen active">
@@ -83,16 +84,13 @@
           <!-- REAL PIXEL-SPOTIFY PLAYER (Pixeltify) -->
           <div class="pixel-panel pixel-spotify mt-3">
             <div class="s-header">
-              <span style="color: #1db954">▶</span> Background MSC
+              <span style="color: #1db954">▶</span> PIXELTIFY
             </div>
             <div class="s-content">
               <img src="asset/2.jpg" alt="Album Cover" class="s-cover" />
               <div class="s-details">
-                <div class="s-title">Our Love Song</div>
-                <div class="s-artist">
-                  I wanna spent eternity listening and living every love song
-                  with you
-                </div>
+                <div class="s-title">The art of chasing you</div>
+                <div class="s-artist">Magnolia celebration</div>
 
                 <!-- Progress Bar -->
                 <div class="s-timeline">
@@ -242,56 +240,51 @@
           </div>
         </div>
       </section>
+    </div>
 
-      <!-- ================= MEMORY MODAL (For Page 2) ================= -->
-      <div id="memory-modal" class="modal-overlay">
-        <div class="pixel-panel memory-panel text-center">
-          <div class="ach-title" id="mem-title">LEVEL UNLOCKED</div>
-          <div class="mem-photo-frame mt-1">
-            <img id="mem-img" src="" alt="Memory" />
-          </div>
-          <p class="pixel-text mt-2" id="mem-desc">...</p>
-          <button class="pixel-btn primary-btn mt-2" onclick="closeMemory()">
-            CLAIM ➔
-          </button>
+    <div id="memory-modal" class="modal-overlay">
+      <div class="pixel-panel memory-panel text-center">
+        <div class="ach-title" id="mem-title">LEVEL UNLOCKED</div>
+        <div class="mem-photo-frame mt-1">
+          <img id="mem-img" src="" alt="Memory" />
         </div>
-      </div>
-
-      <!-- ================= SUCCESS SCREEN MODAL ================= -->
-      <div id="success-overlay" class="modal-overlay">
-        <div class="pixel-panel success-panel text-center">
-          <h2
-            class="pixel-title"
-            style="color: #ffd700; text-shadow: 2px 2px 0px #000"
-          >
-            🎉 ACHIEVEMENT UNLOCKED!
-          </h2>
-          <p class="pixel-text mt-2" style="font-size: 1.2rem">
-            Thank u for saying Yes abel. I don't even know how to explain how
-            happy i am right now.
-          </p>
-          <div
-            class="pixel-text mt-1"
-            style="font-size: 1.1rem; color: #444; line-height: 1.6"
-          >
-            Sekarang kita jalanin semuanya bareng' kamu ada aku, aku ada kamu ya
-            abell? Nanti kita bisa sering bercanda, saling ganggu, saling
-            nyemangatin, saling ngertiin kalau lagi capek, dan tetap milih satu
-            sama lain walaupun nanti ga selalu mudah.
-            <br /><br />Semoga hubungan ini bukan cuma tentang hari ini, tapi
-            tentang semua hari setelahnya.
-          </div>
-          <h3
-            class="mt-2 pixel-title"
-            style="color: #e63946; font-size: 1.1rem"
-          >
-            Thank u for choosing me Abel. 🤍
-          </h3>
-        </div>
+        <p class="pixel-text mt-2" id="mem-desc">...</p>
+        <button class="pixel-btn primary-btn mt-2" onclick="closeMemory()">
+          CLAIM ➔
+        </button>
       </div>
     </div>
 
-    <!-- Script Engine -->
+    <!-- SUCCESS SCREEN MODAL -->
+    <div id="success-overlay" class="modal-overlay">
+      <div class="pixel-panel success-panel text-center">
+        <h2
+          class="pixel-title"
+          style="color: #ffd700; text-shadow: 2px 2px 0px #000"
+        >
+          🎉 ACHIEVEMENT UNLOCKED!
+        </h2>
+        <p class="pixel-text mt-2" style="font-size: 1.2rem">
+          Thank u for saying Yes abel. I don't even know how to explain how
+          happy i am right now.
+        </p>
+        <div
+          class="pixel-text mt-1"
+          style="font-size: 1.1rem; color: #444; line-height: 1.6"
+        >
+          Sekarang kita jalanin semuanya bareng' kamu ada aku, aku ada kamu ya
+          abell? Nanti kita bisa sering bercanda, saling ganggu, saling
+          nyemangatin, saling ngertiin kalau lagi capek, dan tetap milih satu
+          sama lain walaupun nanti ga selalu mudah.
+          <br /><br />Semoga hubungan ini bukan cuma tentang hari ini, tapi
+          tentang semua hari setelahnya.
+        </div>
+        <h3 class="mt-2 pixel-title" style="color: #e63946; font-size: 1.1rem">
+          Thank u for choosing me Abel. 🤍
+        </h3>
+      </div>
+    </div>
+
     <script src="script.js"></script>
   </body>
 </html>
