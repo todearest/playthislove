@@ -15,7 +15,6 @@
     />
   </head>
   <body>
-    <!-- ================= ENVIRONMENT (Minecraft Vibe) ================= -->
     <div class="game-world">
       <div class="clouds">
         <div class="cloud cloud-1"></div>
@@ -33,9 +32,7 @@
       </div>
     </div>
 
-    <!-- ================= GLOBAL HUD ================= -->
     <div class="hud-container">
-      <!-- Kotak Musik HUD dengan Background Foto Spotify -->
       <div class="pixel-panel music-widget" id="music-toggle">
         <div class="music-icon">
           <span class="m-bar"></span><span class="m-bar"></span
@@ -52,7 +49,6 @@
       </div>
     </div>
 
-    <!-- Background Music Element -->
     <audio id="bgm" loop src="asset/music.mp3"></audio>
 
     <!-- ================= KONTEN GAME UTAMA ================= -->
@@ -64,7 +60,6 @@
             A SHORT GAME<br />MADE JUST FOR YOU
           </h1>
 
-          <!-- Interactive Chest -->
           <div class="chest-container" id="treasure-chest">
             <img
               class="treasure-item"
@@ -81,18 +76,16 @@
             <div class="chest-hint blinking">TAP TO OPEN</div>
           </div>
 
-          <!-- REAL PIXEL-SPOTIFY PLAYER (Pixeltify) -->
           <div class="pixel-panel pixel-spotify mt-3">
             <div class="s-header">
-              <span style="color: #1db954">▶</span> PIXELTIFY
+              <span style="color: #1db954">▶</span> BG MUSIC
             </div>
             <div class="s-content">
               <img src="asset/2.jpg" alt="Album Cover" class="s-cover" />
               <div class="s-details">
-                <div class="s-title">The art of chasing you</div>
-                <div class="s-artist">Magnolia celebration</div>
+                <div class="s-title">Our Love Song</div>
+                <div class="s-artist">I want to spent eternity listening and living every love song with you</div>
 
-                <!-- Progress Bar -->
                 <div class="s-timeline">
                   <span id="s-time-current">0:00</span>
                   <div class="s-progress-bar">
@@ -101,7 +94,6 @@
                   <span id="s-time-total">0:00</span>
                 </div>
 
-                <!-- Player Controls -->
                 <div class="s-controls">
                   <button class="s-ctrl">⏮</button>
                   <button class="s-ctrl s-play" id="s-play-toggle">▶</button>
